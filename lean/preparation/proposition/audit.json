@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guards exclude zero parameters and zero discriminant. They admit both signs of a and b, subject to D > 0, and include positive square discriminants.",
+      "clause": "parameters-and-root",
+      "conclusion": "These definitions and guards supply the parameters for the determinant implication. The equality a² = b uses the original integer parameters in its consequent.",
+      "definitions": "The real casts give the discriminant a² + 4b and the polynomial X² − aX − b. With positive discriminant, the plus square-root formula selects the larger real root of that polynomial.",
+      "dependencies": "The target uses Mathlib real square root, integer casts and polynomial constants for the parameter definitions. The real field contains the evaluated source field Q(α).",
+      "hypotheses": "The target separately requires a ≠ 0, b ≠ 0 and positive discriminant before applying the index guards. These are exactly the arithmetic hypotheses stated in Conjecture 4.7.",
+      "nonvacuity": "The inputs a = b = 3 and k = 5, i = 4 satisfy the nonzero, positive-discriminant and index requirements. In particular the parameter domain contains the recorded witness.",
+      "quantifiers": "The target ranges over every integer pair a, b and every natural k, i satisfying 1 ≤ i < k. Every integer pair of indices allowed by the excerpt has a unique such natural representation.",
+      "scope_and_credit": "These are O’Dorney’s parameters in Conjecture 4.7. Exercise 4.1 places additional restrictions on its patch decompositions, while the conjecture explicitly states its own domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 and j = 2i, the coefficients are the leading and constant coefficients. Both guard inequalities are inclusive. At i = 1, the factor h^(i−1) is the unit polynomial.",
+      "clause": "coefficient-sequence",
+      "conclusion": "Every entry uses the specified descending coefficient or the corresponding zero. This preserves the sequence in Exercise 4.6 when a matrix index falls outside its polynomial range.",
+      "definitions": "For 0 ≤ j ≤ 2i, beta takes the coefficient of degree 2i − j in h^(i−1)(X−α)². Its else branch gives the zero extension of the descending coefficient sequence.",
+      "dependencies": "Polynomial.coeff over the real numbers implements coefficient extraction. The coefficient sequence lies in the embedded source field because the input polynomial is formed using a, b and α.",
+      "hypotheses": "The target supplies i ≥ 1, so the natural exponent i − 1 agrees with the integer exponent in Exercise 4.6. The in-range guard ensures j.toNat represents j exactly.",
+      "nonvacuity": "For i = 4 and j = 4 the in-range branch computes the fourth coefficient. This is the actual coefficient used by the fixed one-entry counterexample.",
+      "quantifiers": "For every permitted a, b, i, beta accepts each integer index j separately. This includes negative indices that can arise when the same sequence is used in the Toeplitz matrix.",
+      "scope_and_credit": "Exercise 4.6 supplies the polynomial and descending order. Its analogy with Lemma 2.1 and equation (2.7) supplies the out-of-range convention used by the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admissible dimension occurs at k = i + 1 and gives the sole entry β_i. Every out-of-range index in larger dimensions is handled by the zero extension.",
+      "clause": "toeplitz-determinant",
+      "conclusion": "Matrix.det computes the determinant of these entries. Taking that determinant after embedding Q(α) in the reals preserves and reflects equality to zero.",
+      "definitions": "The matrix entry is beta at i + c − r in integer arithmetic. The first row runs from β_i to β_(k−1), and the last row runs from β_(2i−k+1) to β_i, as in equation (4.2).",
+      "dependencies": "The target relies on the Mathlib determinant over a finite square matrix. The field embedding commutes with the finite sums and products in the determinant.",
+      "hypotheses": "The guard i < k makes the matrix size the positive integer difference k − i. Each entry refers to the same a, b, i and larger root used by the coefficient definition.",
+      "nonvacuity": "The recorded choice k = 5 and i = 4 gives a genuine one-by-one matrix. Its determinant supplies the vanishing antecedent in the fixed refutation.",
+      "quantifiers": "Each row and column ranges over Fin (k − i) for the same admissible k, i. Taking the value of each Fin index gives the zero-based r and c used in the frozen excerpt.",
+      "scope_and_credit": "The matrix here is O’Dorney’s Υ from equation (4.2) in Exercise 4.6. The companion determinant Δ of Lemma 2.1 uses coefficients of h^i and serves a separate role.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes every allowed index pair and positive discriminant. At k = 4 and i = 3 the same implication still requires the relation a² = b if the determinant vanishes.",
+      "clause": "universal-implication",
+      "conclusion": "The implication goes from determinant zero to the conjunction k = 4, i = 3 and a² = b. All three equalities are required by the right-associated conjunction.",
+      "definitions": "The antecedent upsilon a b k i = 0 refers to the same larger-root determinant defined from the coefficient sequence and the signed Toeplitz indices.",
+      "dependencies": "The proposition uses the local real determinant and integer equality. The separate proof submission imports TrureTuring result, whose claim body and helper definitions match the frozen target.",
+      "hypotheses": "The universal proposition assumes nonzero integer a and b, D > 0, 1 ≤ i, i < k and determinant zero. The arithmetic conditions for other results in §4 do not enter this implication.",
+      "nonvacuity": "The fixed result provides determinant zero at a = b = 3, k = 5, i = 4 with D = 21. That tuple satisfies the hypotheses and violates k = 4, so the antecedent can actually occur.",
+      "quantifiers": "The four leading universal binders range over all a, b, k, i. The following arrows require each stated domain condition for that tuple before the zero determinant can force the exception.",
+      "scope_and_credit": "O’Dorney states the necessary condition in Conjecture 4.7 and illustrates its proposed exception with Fibonacci fourth powers. TrureTuring contributors provide the later fixed refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bce44a9f2966ee6d31a6368a6fb92ea5d42ba732a13572f5f3e26e7ecef04359",
+  "repository": "lean4human/L4H-20261209-145435-B3D4-ODorneyPadeJunctionConjecture47",
+  "reviewer_operation": "site-review-dtK1MqajoGnJ-AcDQ69memWk9PwsurDvueyW5KQtqp4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 16 states the entire necessary-condition conjecture and defines its coefficient polynomial and Toeplitz determinant in Exercise 4.6. The four frozen excerpts cover the parameter hypotheses and root, the descending coefficient sequence and its zero extension, the dimension and entries of the determinant, and the zero-implies-exception conclusion. Lemma 2.1 supplies the zero extension convention, and the real embedding of the field defined in §3 preserves and reflects the determinant equality. The formal direction is the universal implication; the source’s example motivates the proposed exception. The neighboring conjecture on monster terms and the question about junction length have separate statements.",
+  "source_digest": "ad39beca8d5769cfdd0e70b68ac0bcfe93e6cada3b5172f35bc148036965d376",
+  "target_id": "proposition"
+}

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(a,b\\) be nonzero integers with \\(D=a^2+4b>0\\). Let \\(k,i\\) be integers with \\(1\\le i<k\\). Write \\(h(X)=X^2-aX-b\\) and \\(\\alpha=(a+\\sqrt D)/2\\), the larger real root of \\(h\\). The coefficients and determinant lie in \\(K=\\mathbb Q(\\alpha)\\subseteq\\mathbb R\\).",
+      "id": "parameters-and-root",
+      "lean_fragment": "private def discriminant (a b : ℤ) : ℝ := (a : ℝ) ^ 2 + 4 * (b : ℝ)\n\nprivate noncomputable def alpha (a b : ℤ) : ℝ :=\n  ((a : ℝ) + Real.sqrt (discriminant a b)) / 2\n\nprivate noncomputable def quadratic (a b : ℤ) : ℝ[X] :=\n  X ^ 2 - C (a : ℝ) * X - C (b : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(0\\le j\\le 2i\\), let \\(\\beta_j\\) be the coefficient of \\(X^{2i-j}\\) in \\(h(X)^{i-1}(X-\\alpha)^2\\). Set \\(\\beta_j=0\\) for all other integers \\(j\\).",
+      "id": "coefficient-sequence",
+      "lean_fragment": "private noncomputable def beta (a b : ℤ) (i : ℕ) (j : ℤ) : ℝ :=\n  if 0 ≤ j ∧ j ≤ 2 * (i : ℤ) then\n    (quadratic a b ^ (i - 1) * (X - C (alpha a b)) ^ 2).coeff (2 * i - j.toNat)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Toeplitz determinant\n\\[\n\\Upsilon_{k,i}(\\alpha)=\\det\\!\\left[(\\beta_{i+c-r})_{0\\le r,c<k-i}\\right],\n\\]\nwhere \\(r\\) and \\(c\\) index rows and columns, respectively.",
+      "id": "toeplitz-determinant",
+      "lean_fragment": "private noncomputable def upsilon (a b : ℤ) (k i : ℕ) : ℝ :=\n  Matrix.det (fun r c : Fin (k - i) => beta a b i ((i : ℤ) + (c.val : ℤ) - (r.val : ℤ))\n    : Matrix (Fin (k - i)) (Fin (k - i)) ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every choice of \\(a,b,k,i\\) satisfying the assumptions,\n\\[\n\\Upsilon_{k,i}(\\alpha)=0\\quad\\Longrightarrow\\quad k=4,\\qquad i=3,\\qquad a^2=b,\n\\]\nwith all three equalities required.",
+      "id": "universal-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (a b : ℤ) (k i : ℕ), a ≠ 0 → b ≠ 0 → 0 < discriminant a b →\n    1 ≤ i → i < k → upsilon a b k i = 0 → k = 4 ∧ i = 3 ∧ a ^ 2 = b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-196bfc908927ca1da8a3256fcccc0b9ac21a1d9a",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the full determinant implication in Conjecture 4.7 so that a formal proof or a formal refutation addresses every admissible parameter tuple.",
+      "credit": "Evan M. O’Dorney formulated the conjecture and the determinant in arXiv:2611.01029v1. The TrureTuring contributors later recorded the formal refutation in ODorneyPadeJunctionRefutation.result.",
+      "motivation": "The determinant tests for extra contact at the larger root in two-point Padé approximation. In Exercise 4.6, a zero determinant leads to an empty junction and equal neighboring patches after renormalizing a patch decomposition.",
+      "statement": "For \\(0\\le j\\le 2i\\), let \\(\\beta_j\\) be the coefficient of \\(X^{2i-j}\\) in \\(h(X)^{i-1}(X-\\alpha)^2\\). Set \\(\\beta_j=0\\) for all other integers \\(j\\). Define the Toeplitz determinant\n\\[\n\\Upsilon_{k,i}(\\alpha)=\\det\\!\\left[(\\beta_{i+c-r})_{0\\le r,c<k-i}\\right],\n\\]\nwhere \\(r\\) and \\(c\\) index rows and columns, respectively.\n\nThe conjecture asserts that for every choice of \\(a,b,k,i\\) satisfying the assumptions,\n\\[\n\\Upsilon_{k,i}(\\alpha)=0\\quad\\Longrightarrow\\quad k=4,\\qquad i=3,\\qquad a^2=b,\n\\]\nwith all three equalities required.",
+      "title": "O’Dorney’s Conjecture 4.7 on invisible junctions"
+    },
+    "zh": {
+      "contribution": "冻结目标固定猜想 4.7 的完整行列式蕴含，使证明或否证覆盖原文允许的每组参数。",
+      "credit": "Evan M. O’Dorney 在 arXiv:2611.01029v1 提出猜想并定义行列式。TrureTuring 贡献者其后在 ODorneyPadeJunctionRefutation.result 给出形式化否证。",
+      "motivation": "该行列式检测两点帕德逼近在较大实根处的额外接触。按练习 4.6，对已有片段与接缝分解作重新规范化后，行列式为零对应空接缝与相同的相邻片段。",
+      "statement": "当 \\(0\\le j\\le 2i\\) 时，令 \\(\\beta_j\\) 为 \\(h(X)^{i-1}(X-\\alpha)^2\\) 中 \\(X^{2i-j}\\) 的系数。对其余整数 \\(j\\)，令 \\(\\beta_j=0\\)。定义托普利茨行列式\n\\[\n\\Upsilon_{k,i}(\\alpha)=\\det\\!\\left[(\\beta_{i+c-r})_{0\\le r,c<k-i}\\right],\n\\]\n其中 \\(r,c\\) 分别为行、列下标。\n\n猜想断言，对每组满足假设的 \\(a,b,k,i\\)，若 \\(\\Upsilon_{k,i}(\\alpha)=0\\)，则 \\(k=4\\)、\\(i=3\\) 和 \\(a^2=b\\) 同时成立。",
+      "title": "O’Dorney 关于不可见接缝的猜想 4.7"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145435-B3D4-ODorneyPadeJunctionConjecture47",
+  "review_scope": {
+    "boundary_cases": "The range includes i = 1 and k = i + 1. The former gives h to the zeroth power and the latter a one-entry matrix. The coefficient endpoints are included and every exterior index gives zero.",
+    "correspondence": {
+      "conclusion": "The recorded proposition requires k = 4, i = 3 and a² = b together whenever the determinant is zero for a tuple satisfying the guards.",
+      "correspondence": "The natural index guards preserve the stated integer range, and the real embedding of Q(α) preserves and reflects determinant zero. The implication has the orientation of the source phrase “only solution”.",
+      "definitions": "The README and Target use h(X) = X² − aX − b, the larger real root, the descending coefficients of h^(i−1)(X−α)² with zero extension, and the square Toeplitz matrix shown in (4.2).",
+      "hypotheses": "Integer a and b are nonzero and have a² + 4b > 0. The patch indices satisfy 1 ≤ i < k, inherited from the interior junction and the coefficient polynomial in Exercise 4.6.",
+      "reviewer": "site-review-dtK1MqajoGnJ-AcDQ69memWk9PwsurDvueyW5KQtqp4",
+      "scope": "The target is the universal algebraic necessary condition in Conjecture 4.7. The patch interpretation and Fibonacci example explain its context. The full continued-fraction decomposition in Exercise 4.6 is background.",
+      "source_statement": "Conjecture 4.7, printed page 16 of arXiv:2611.01029v1, states the necessary condition on a zero of the determinant defined in Exercise 4.6 and equation (4.2)."
+    },
+    "dependencies": "The frozen target uses Mathlib for polynomial coefficients, real square root and finite matrix determinant. The later TrureTuring result is used by the separate Solution.lean proof submission.",
+    "domains": "The integer parameters retain both signs, and positive square discriminants are included. Natural k and i with 1 ≤ i < k encode precisely the allowed positive integer indices. Coefficient indices are signed integers.",
+    "nonvacuity": "The registered TrureTuring witness a = b = 3, k = 5, i = 4 has D = 21 and determinant zero. It inhabits the parameter domain and tests the required exception with an actual vanishing determinant.",
+    "preparer": "site-publication-196bfc908927ca1da8a3256fcccc0b9ac21a1d9a",
+    "reviewer": "site-review-dtK1MqajoGnJ-AcDQ69memWk9PwsurDvueyW5KQtqp4",
+    "source_sha256": "ad39beca8d5769cfdd0e70b68ac0bcfe93e6cada3b5172f35bc148036965d376",
+    "target_digest": "7b17f137ed4bd40277cae5d3051dc5e5abea38001d3c1dd444f2050616a91fcf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Evan M. O’Dorney"
+    ],
+    "locator": "arXiv:2611.01029v1, §4.2, Conjecture 4.7 and Exercise 4.6, equation (4.2), printed p. 16.",
+    "path": "README.md",
+    "prior_credit": "O’Dorney’s Exercise 4.6 connects the vanishing determinant to merging adjacent patches after renormalization. The TrureTuring contributors refute Conjecture 4.7 in ODorneyPadeJunctionRefutation.result with a = b = 3, k = 5 and i = 4.",
+    "revision": "196bfc908927ca1da8a3256fcccc0b9ac21a1d9a",
+    "sha256": "ad39beca8d5769cfdd0e70b68ac0bcfe93e6cada3b5172f35bc148036965d376"
+  },
+  "source_digest": "ad39beca8d5769cfdd0e70b68ac0bcfe93e6cada3b5172f35bc148036965d376",
+  "sources": {
+    "README.md": {
+      "sha256": "ad39beca8d5769cfdd0e70b68ac0bcfe93e6cada3b5172f35bc148036965d376"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Coeff\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen Polynomial\n\nprivate def discriminant (a b : ℤ) : ℝ := (a : ℝ) ^ 2 + 4 * (b : ℝ)\n\nprivate noncomputable def alpha (a b : ℤ) : ℝ :=\n  ((a : ℝ) + Real.sqrt (discriminant a b)) / 2\n\nprivate noncomputable def quadratic (a b : ℤ) : ℝ[X] :=\n  X ^ 2 - C (a : ℝ) * X - C (b : ℝ)\n\nprivate noncomputable def beta (a b : ℤ) (i : ℕ) (j : ℤ) : ℝ :=\n  if 0 ≤ j ∧ j ≤ 2 * (i : ℤ) then\n    (quadratic a b ^ (i - 1) * (X - C (alpha a b)) ^ 2).coeff (2 * i - j.toNat)\n  else 0\n\nprivate noncomputable def upsilon (a b : ℤ) (k i : ℕ) : ℝ :=\n  Matrix.det (fun r c : Fin (k - i) => beta a b i ((i : ℤ) + (c.val : ℤ) - (r.val : ℤ))\n    : Matrix (Fin (k - i)) (Fin (k - i)) ℝ)\n\n/-- The determinant implication in O’Dorney’s Conjecture 4.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℤ) (k i : ℕ), a ≠ 0 → b ≠ 0 → 0 < discriminant a b →\n    1 ≤ i → i < k → upsilon a b k i = 0 → k = 4 ∧ i = 3 ∧ a ^ 2 = b\n",
+    "state": "preparing",
+    "target_digest": "7b17f137ed4bd40277cae5d3051dc5e5abea38001d3c1dd444f2050616a91fcf"
+  },
+  "target_id": "proposition"
+}

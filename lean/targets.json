@@ -24,6 +24,30 @@
           "value": "该行列式检测两点帕德逼近在一个基点处的额外接触。在论文的片段与接缝分解中，行列式为零意味着适当重新规范化后，相同的相邻片段之间的接缝为空。"
         }
       },
+      "review": {
+        "boundary_cases": "The range includes i = 1 and k = i + 1. The former gives h to the zeroth power and the latter a one-entry matrix. The coefficient endpoints are included and every exterior index gives zero.",
+        "correspondence": {
+          "conclusion": "The recorded proposition requires k = 4, i = 3 and a² = b together whenever the determinant is zero for a tuple satisfying the guards.",
+          "correspondence": "The natural index guards preserve the stated integer range, and the real embedding of Q(α) preserves and reflects determinant zero. The implication has the orientation of the source phrase “only solution”.",
+          "definitions": "The README and Target use h(X) = X² − aX − b, the larger real root, the descending coefficients of h^(i−1)(X−α)² with zero extension, and the square Toeplitz matrix shown in (4.2).",
+          "hypotheses": "Integer a and b are nonzero and have a² + 4b > 0. The patch indices satisfy 1 ≤ i < k, inherited from the interior junction and the coefficient polynomial in Exercise 4.6.",
+          "reviewer": "site-review-dtK1MqajoGnJ-AcDQ69memWk9PwsurDvueyW5KQtqp4",
+          "scope": "The target is the universal algebraic necessary condition in Conjecture 4.7. The patch interpretation and Fibonacci example explain its context. The full continued-fraction decomposition in Exercise 4.6 is background.",
+          "source_statement": "Conjecture 4.7, printed page 16 of arXiv:2611.01029v1, states the necessary condition on a zero of the determinant defined in Exercise 4.6 and equation (4.2)."
+        },
+        "dependencies": "The frozen target uses Mathlib for polynomial coefficients, real square root and finite matrix determinant. The later TrureTuring result is used by the separate Solution.lean proof submission.",
+        "domains": "The integer parameters retain both signs, and positive square discriminants are included. Natural k and i with 1 ≤ i < k encode precisely the allowed positive integer indices. Coefficient indices are signed integers.",
+        "evidence": {
+          "audit_sha256": "755b4c7e0dec08937a899bd9475a8a3eee57bc31e2e375bc7887751b6fdd746c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bce44a9f2966ee6d31a6368a6fb92ea5d42ba732a13572f5f3e26e7ecef04359"
+        },
+        "nonvacuity": "The registered TrureTuring witness a = b = 3, k = 5, i = 4 has D = 21 and determinant zero. It inhabits the parameter domain and tests the required exception with an actual vanishing determinant.",
+        "preparer": "site-publication-196bfc908927ca1da8a3256fcccc0b9ac21a1d9a",
+        "reviewer": "site-review-dtK1MqajoGnJ-AcDQ69memWk9PwsurDvueyW5KQtqp4",
+        "source_sha256": "ad39beca8d5769cfdd0e70b68ac0bcfe93e6cada3b5172f35bc148036965d376",
+        "target_digest": "7b17f137ed4bd40277cae5d3051dc5e5abea38001d3c1dd444f2050616a91fcf"
+      },
       "source": {
         "authors": [
           "Evan M. O’Dorney"
@@ -34,7 +58,7 @@
         "revision": "196bfc908927ca1da8a3256fcccc0b9ac21a1d9a",
         "sha256": "ad39beca8d5769cfdd0e70b68ac0bcfe93e6cada3b5172f35bc148036965d376"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b17f137ed4bd40277cae5d3051dc5e5abea38001d3c1dd444f2050616a91fcf"
     }
   }
