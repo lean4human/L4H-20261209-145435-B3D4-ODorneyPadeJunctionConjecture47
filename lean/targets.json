@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145435-B3D4-ODorneyPadeJunctionConjecture47",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For \\(0\\le j\\le 2i\\), let \\(\\beta_j\\) be the coefficient of \\(X^{2i-j}\\) in \\(h(X)^{i-1}(X-\\alpha)^2\\). Set \\(\\beta_j=0\\) for all other integers \\(j\\). Define the Toeplitz determinant\n\\[\n\\Upsilon_{k,i}(\\alpha)=\\det\\!\\left[(\\beta_{i+c-r})_{0\\le r,c<k-i}\\right],\n\\]\nwhere \\(r\\) and \\(c\\) index rows and columns, respectively.\n\nThe conjecture asserts that for every choice of \\(a,b,k,i\\) satisfying the assumptions,\n\\[\n\\Upsilon_{k,i}(\\alpha)=0\\quad\\Longrightarrow\\quad k=4,\\qquad i=3,\\qquad a^2=b,\n\\]\nwith all three equalities required.",
+          "title": "O’Dorney’s Conjecture 4.7 on invisible junctions",
+          "value": "The determinant detects extra contact for a two-point Padé approximant. In the paper’s patch-and-junction decomposition, its vanishing identifies an empty junction between identical adjacent patches after renormalization."
+        },
+        "zh": {
+          "statement": "当 \\(0\\le j\\le 2i\\) 时，令 \\(\\beta_j\\) 为 \\(h(X)^{i-1}(X-\\alpha)^2\\) 中 \\(X^{2i-j}\\) 的系数。对其余整数 \\(j\\)，令 \\(\\beta_j=0\\)。定义托普利茨行列式\n\\[\n\\Upsilon_{k,i}(\\alpha)=\\det\\!\\left[(\\beta_{i+c-r})_{0\\le r,c<k-i}\\right],\n\\]\n其中 \\(r,c\\) 分别为行、列下标。\n\n猜想断言，对每组满足假设的 \\(a,b,k,i\\)，若 \\(\\Upsilon_{k,i}(\\alpha)=0\\)，则 \\(k=4\\)、\\(i=3\\) 和 \\(a^2=b\\) 同时成立。",
+          "title": "O’Dorney 关于不可见接缝的猜想 4.7",
+          "value": "该行列式检测两点帕德逼近在一个基点处的额外接触。在论文的片段与接缝分解中，行列式为零意味着适当重新规范化后，相同的相邻片段之间的接缝为空。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Evan M. O’Dorney"
+        ],
+        "locator": "arXiv:2611.01029v1, §4.2, Conjecture 4.7 and Exercise 4.6, equation (4.2), printed p. 16.",
+        "path": "README.md",
+        "prior_credit": "O’Dorney’s Exercise 4.6 connects the vanishing determinant to merging adjacent patches after renormalization. The TrureTuring contributors refute Conjecture 4.7 in ODorneyPadeJunctionRefutation.result with a = b = 3, k = 5 and i = 4.",
+        "revision": "196bfc908927ca1da8a3256fcccc0b9ac21a1d9a",
+        "sha256": "ad39beca8d5769cfdd0e70b68ac0bcfe93e6cada3b5172f35bc148036965d376"
+      },
+      "state": "preparing",
+      "target_digest": "7b17f137ed4bd40277cae5d3051dc5e5abea38001d3c1dd444f2050616a91fcf"
+    }
+  }
 }
